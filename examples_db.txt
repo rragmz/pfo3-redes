@@ -1,0 +1,52 @@
+*** Ejemplos de consultas que se pueden realizar a la Base de Datos ***
+*** Inicialmente se debe crear la base:
+createdb tareas_db
+psql -d tareas_db -f schema.sql
+
+Luego, para correr los ejemplos que están a continuación debe hacerse de la siguiente manera:
+psql -d tareas_db -c "CONSULTA" 
+Ejemplo: psql -d tareas_db -c "SELECT * FROM tareas"
+
+-d -> database 
+-f -> file
+-c -> command
+***
+
+***
+Para eliminar la base de datos:
+dropdb tareas_db
+***
+
+
+
+-- Ver todas las tareas en orden --
+SELECT * FROM tareas ORDER BY creado_en DESC;
+
+-- Ver las últimas 10 tareas en orden --
+SELECT * FROM tareas ORDER BY creado_en DESC LIMIT 10;
+
+-- Contar cuántas tareas hay por tipo --
+SELECT tipo, COUNT(*) AS total
+FROM tareas
+GROUP BY tipo;
+
+-- Ver solo las tareas de suma --
+SELECT * FROM tareas WHERE tipo = 'suma';
+
+-- Ver solo las tareas de hash --
+SELECT * FROM tareas WHERE tipo = 'hash';
+
+-- Ver solo las tareas de reverso --
+SELECT * FROM tareas WHERE tipo = 'reverso';
+
+-- Ver solo las tareas de resta --
+SELECT * FROM tareas WHERE tipo = 'resta';
+
+-- Borrar todas las tareas --
+DELETE FROM tareas;
+
+-- Borrar solo los datos (la tabla queda vacía) --
+TRUNCATE TABLE tareas;
+
+-- Borrar la tabla completa --
+DROP TABLE tareas;
