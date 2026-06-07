@@ -4,9 +4,7 @@
 
 Sistema distribuido por consola que recibe tareas de un cliente, las procesa a través de workers y guarda los resultados en una base de datos.
 
-```
-(images/pfo3-redes.jpg)
-```
+![Diagrama](images/pfo3-redes.jpg)
 
 Con Nginx instalado, el cliente puede conectarse al puerto 8000 y Nginx se encarga de redirigir al servidor:
 
