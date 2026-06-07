@@ -5,13 +5,7 @@
 Sistema distribuido por consola que recibe tareas de un cliente, las procesa a través de workers y guarda los resultados en una base de datos.
 
 ```
-client.py → (TCP) → server.py :9000 → RabbitMQ (cola "tareas")
-                                                ↓
-                                           worker.py
-                                                ↓
-                                  RabbitMQ (cola "resultados")
-                                                ↓
-                              server.py → PostgreSQL → client.py
+(images/pfo3-redes.jpg)
 ```
 
 Con Nginx instalado, el cliente puede conectarse al puerto 8000 y Nginx se encarga de redirigir al servidor:
